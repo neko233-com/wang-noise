@@ -6,13 +6,13 @@ Deterministic value noise, FBM and Worley noise.
 
 ## APIs
 
-- `Value2D`/`Fbm2D`/`Worley2D` seeded deterministic sampling
+- `Value`/`Fbm`/`Worley` seeded deterministic sampling
 - Integer hash based, no global state
-- Outputs normalised to 0..1 floats and scaled ints
+- Value is in [-1, 1]; fBm with positive finite gain/lacunarity is a weighted average; Worley is a nonnegative F1 distance
 
 ## Test
 
 ```bash
-wang test libraries/wang-noise/tests/*.test.wang
-wang test --native libraries/wang-noise/tests/*.test.wang
+CWANG=0 wang test tests/*.test.wang
+CWANG=0 wang test --native tests/*.test.wang
 ```

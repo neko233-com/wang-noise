@@ -6,13 +6,13 @@
 
 ## API
 
-- `Value2D`/`Fbm2D`/`Worley2D` 带种子确定性采样
+- `Value`/`Fbm`/`Worley` 带种子确定性采样
 - 基于整数哈希，无全局状态
-- 输出归一化到 0..1 浮点与定点整数
+- Value 返回 [-1, 1]；正有限增益与频率的 fBm 为加权平均；Worley 返回非负 F1 距离
 
 ## 测试
 
 ```bash
-wang test libraries/wang-noise/tests/*.test.wang
-wang test --native libraries/wang-noise/tests/*.test.wang
+CWANG=0 wang test tests/*.test.wang
+CWANG=0 wang test --native tests/*.test.wang
 ```
